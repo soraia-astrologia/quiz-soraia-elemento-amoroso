@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #000000;
+  --color-glow-1: #5a2208;
+  --color-glow-2: #1a0702;
+  --color-glow-3: #c4906a;
+  --color-card: #1b0d06;
+  --color-line: rgba(255, 255, 255, 0.35);
+  --color-ink: #ede3d6; /* token "text" */
+  --color-muted: #bfb3a6; /* token "text-muted" */
+  --color-gold: #d4a24a;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --animate-enter: enter 230ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: #000;
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: rgba(212, 162, 74, 0.35);
+  }
+}
+
+/* Brilho quente do topo: marrom-alaranjado no canto superior esquerdo,
+   preto no centro e caramelo no canto inferior direito do hero. */
+.hero-bg {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(820px, 110vh);
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgba(90, 34, 8, 0.95) 0%, rgba(26, 7, 2, 0.8) 42%, transparent 72%),
+    radial-gradient(70% 45% at 100% 88%, rgba(196, 144, 106, 0.38) 0%, rgba(90, 34, 8, 0.18) 45%, transparent 75%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+/* Estrelas discretas: só gradientes, sem imagens. */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #ede3d6 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 12%, #ede3d6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 64% 38%, #d4a24a 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 62%, #ede3d6 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 70%, #ede3d6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 8% 86%, #d4a24a 50%, transparent 51%),
+    radial-gradient(1px 1px at 46% 92%, #ede3d6 50%, transparent 51%);
+  background-size: 360px 520px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
